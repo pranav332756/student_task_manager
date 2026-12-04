@@ -40,11 +40,11 @@ Student Task Manager is a beginner-friendly backend web application developed us
 6. Authentication.
    
 ## Learning Concepts
-• CRUD Operations.
-• SQL Queries.
-• INNER JOIN.
-• LEFT JOIN.
-• GROUP BY.
-• Aggregate Functions.
-• Flask Routing.
-• Session Management.
+- CRUD Operations
+- SQL Queries
+- INNER JOIN
+- LEFT JOIN
+- GROUP BY
+- Aggregate Functions
+- Flask Routing
+- Session Management
