@@ -10,26 +10,26 @@ Student Task Manager is a beginner-friendly backend web application developed us
 - DataTables
 - HTML
 - CSS
-- JavaScript.
+- JavaScript
 
 ## Features
 - Student Management
 - Attendance Management
 - Task Management
 - Task Assignment
-- Performance Reports.
-• Attendance Reports.
-• Login Authentication.
-• Dashboard Analytics.
+- Performance Reports
+- Attendance Reports
+- Login Authentication
+- Dashboard Analytics
 
 ## Technologies Used
-• Python.
-• Flask.
-• MySQL.
-• HTML.
-• Bootstrap.
-• jQuery.
-• DataTables.
+- Python
+- Flask
+- MySQL
+- HTML
+- Bootstrap
+- jQuery
+- DataTables
 
 ## Modules
 1. Student CRUD.
