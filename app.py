@@ -250,7 +250,7 @@ def attendence():
         student_id = request.form['student_id']
         attendence_date = request.form['attendence_date']
         attendence_status = request.form['attendence_status']
-        remarks = request.form.get('remarks','')
+        remarks = request.form.get('remarks', '')
 
         # SQL insert query
         query ="""
@@ -526,6 +526,75 @@ def student_task():
         task_records=task_records
     )
 
+# Attendance Page
+@app.route('/attendance/', methods= ['GET','POST'])
+def attendance():
+
+    # Create database connection
+    connection = get_database_connection()
+
+    #Create cursor object
+    cursor = connection.cursor(dictionary=True)
+
+    # Save attendance details from the attendance form
+    if request.method == 'POST':
+
+        #Get from data
+        student_id = request.form['student_id']
+        attendance_date = request.form['attendance_date']
+        attendance_status = request.form['attendance_status']
+        remarks = request.form.get('remarks','')
+
+        # SQL insert query
+        query ="""
+            INSERT INTO attendance
+            (
+                student_id,
+                attendance_date,
+                attendance_status,
+                remarks
+            )
+            VALUES
+            (%s, %s, %s, %s)
+        """
+
+        # Execute query
+        cursor.execute(
+            query,
+            (
+                student_id,
+                attendance_date,
+                attendance_status,
+                remarks
+            )
+        )
+
+        # save changes
+        connection.commit()
+
+        # redirect to attendance page
+        return redirect('/attendance')
+
+    # Fetch all students
+    query = """
+        SELECT *
+        FROM students
+        ORDER BY first_name ASC
+    """
+
+    cursor.execute(query)
+
+    # Fetch students
+    student_list = cursor.fetchall()
+
+    # Close connection
+    cursor.close()
+    connection.close()
+
+    return render_template(
+        'attendance.html',
+        students=student_list
+    )
 
 
 # Attendance summary page
