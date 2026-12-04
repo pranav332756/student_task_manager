@@ -1,0 +1,69 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Add Task</h2>
+<form method="POST">
+
+    <div class="form-group">
+        <label>ID</label>
+        <input
+            type="text"
+            name="task_id"
+            class="form-control"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Task Name</label>
+        <input
+            type="text"
+            name="task_name"
+            class="form-control"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Due Date</label>
+        <input
+            type="date"
+            name="due_date"
+            class="form-control"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Maximum Mark</label>
+        <input
+            type="number"
+            name="task_maximum_mark"
+            class="form-control"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Task Description</label>
+        <textarea
+            name="task_discription"
+            class="form-control"
+            required
+        ></textarea>
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary"
+    >
+        Save Task
+    </button>
+
+    <hr>
+</form>
+
+
+
+{% endblock %}
